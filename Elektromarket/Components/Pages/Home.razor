@@ -1,0 +1,34 @@
+﻿@page "/"
+@inject IMarketService MarketService
+
+<h2>Elektromarket SAN</h2>
+
+<br/>
+@if(isLoading)
+{
+    <p>Trwa pobieranie kategorii ...</p>
+}
+
+@if (categories is not null && !isLoading)
+{
+    @foreach (var category in categories)
+    {
+        <p>@category.Name</p>
+    }
+}
+
+
+@code {
+
+    CategoryDto[]? categories;
+    bool isLoading;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        categories = await MarketService.GetCategoriesAsync();
+        isLoading = false;
+        StateHasChanged();
+    }
+
+}
